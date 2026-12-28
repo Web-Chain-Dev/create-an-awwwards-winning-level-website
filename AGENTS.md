@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Studio architecture
+- Build on TanStack Start with shared navigation in the root layout; keep content and project data client-safe. Why: every studio page must load directly and share consistent navigation.
+- Use GSAP ScrollTrigger and Lenis for reversible scroll scenes, with a complete static reduced-motion mode. Why: the experience must remain accessible and navigable.
+- The immersive rendering uses three.js with the `3d-game` skill. Before changing its rendering or performance, read that skill when available. Why: rendering and lifecycle errors need specific safeguards.
+- Keep media in Lovable CDN asset pointers and dynamically load Three.js scenes near the viewport. Why: thirty images and 3D must not block the initial page.
