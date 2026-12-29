@@ -16,6 +16,12 @@ export const projects = [
 export const scenes = [
  ['opening','The name'],['architecture','A different perspective'],['sentence','Stay a little longer'],['web','Web becomes a world'],['app','Small screen. Big feeling.'],['work','Ten different worlds'],['spiral','Into the spiral'],['process','From what if to what next'],['services','What we do'],['gravity','Break the rules'],['contact','Make something'],
 ] as const;
+export const featuredProjects = projects.slice(0, 4);
+export const pricingTiers = [
+ {name:'Spark',price:200,description:'A focused first step. One clear idea, beautifully brought to life.',features:['Single-page website','Mobile-friendly design','Essential contact & links']},
+ {name:'Presence',price:700,description:'More room for your story. A distinctive home for a growing business.',features:['Multi-page website','Custom visual direction','Thoughtful interactions']},
+ {name:'Signature',price:1400,description:'A bigger canvas. An expressive experience with a point of view.',features:['Bespoke digital experience','Advanced motion & interaction','App or integration scope by agreement']},
+] as const;
 export const services = [
  {name:'Web experiences',desc:'Expressive websites, thoughtful interaction and memorable digital places. Designed to feel unmistakably yours.',image:image('space',0)},
  {name:'Mobile applications',desc:'Native-feeling experiences for iOS and Android. Intuitive, tactile and made for real life.',image:image('pink',4)},
