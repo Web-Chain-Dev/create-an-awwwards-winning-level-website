@@ -7,12 +7,14 @@ const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(h
 export function containLetter(b: LetterBody, bounds: LetterBounds) {
   const r = b.radius;
   if (b.x < r || b.x > bounds.width - r) {
-    b.x = clamp(b.x, r, bounds.width - r); b.vx *= -.58; b.spin += b.vy * .002;
+    b.x = clamp(b.x, r, bounds.width - r);
+    if (Math.abs(b.vx) > 25) b.spin = clamp(b.spin + b.vy * .0005, -4, 4);
+    b.vx *= -.45;
   }
   if (b.y < r || b.y > bounds.height - r) {
     const floor = b.y > bounds.height - r;
     b.y = clamp(b.y, r, bounds.height - r);
-    b.vy = Math.abs(b.vy) < 35 ? 0 : b.vy * -.48;
+    b.vy = Math.abs(b.vy) < 35 ? 0 : b.vy * -.35;
     if (floor) { b.vx *= .88; b.spin *= .8; }
   }
 }
@@ -24,7 +26,11 @@ export function stepLetters(bodies: LetterBody[], bounds: LetterBounds, dt: numb
       b.vx += ((b.homeX - b.x) * 65 - b.vx * 16) * dt;
       b.vy += ((b.homeY - b.y) * 65 - b.vy * 16) * dt;
       b.spin += (-b.angle * 65 - b.spin * 16) * dt;
-    } else { b.vy += 980 * dt; b.vx *= Math.exp(-.35 * dt); b.spin *= Math.exp(-1.2 * dt); }
+    } else {
+      b.vy += 420 * dt; b.vx *= Math.exp(-.6 * dt);
+      b.spin = clamp(b.spin * Math.exp(-3.5 * dt), -4, 4);
+      if (Math.abs(b.spin) < .04) b.spin = 0;
+    }
     b.x += b.vx * dt; b.y += b.vy * dt; b.angle += b.spin * dt; containLetter(b, bounds);
   }
   if (gather) return;
@@ -43,7 +49,11 @@ export function stepLetters(bodies: LetterBody[], bounds: LetterBounds, dt: numb
         a.vx -= nx * impulse * wa; a.vy -= ny * impulse * wa;
         b.vx += nx * impulse * wb; b.vy += ny * impulse * wb;
         const tangent = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx;
-        a.spin += tangent * .003 * wa; b.spin -= tangent * .003 * wb;
+        // Resting contacts must not continuously create angular energy.
+        if (speed < -25) {
+          a.spin = clamp(a.spin + tangent * .0005 * wa, -4, 4);
+          b.spin = clamp(b.spin - tangent * .0005 * wb, -4, 4);
+        }
       }
     }
     bodies.forEach(b => containLetter(b, bounds));
@@ -51,5 +61,5 @@ export function stepLetters(bodies: LetterBody[], bounds: LetterBounds, dt: numb
 }
 export function throwLetter(b: LetterBody, vx: number, vy: number, leverage: number) {
   b.vx = clamp(vx, -1800, 1800); b.vy = clamp(vy, -1800, 1800);
-  b.spin = clamp(b.vx * .003 - b.vy * leverage * .02, -12, 12);
+  b.spin = clamp(b.vx * .0015 - b.vy * leverage * .004, -4, 4);
 }

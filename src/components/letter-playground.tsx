@@ -64,7 +64,7 @@ export function LetterPlayground() {
   };
   const scatter = () => {
     controls.current.gathered = false; setGathered(false); controls.current.paused = false; setPaused(false); drag.current = null;
-    bodies.current.forEach(b => throwLetter(b, (Math.random() - .5) * 1000, -450 - Math.random() * 600, Math.random() - .5)); wake();
+    bodies.current.forEach(b => throwLetter(b, (Math.random() - .5) * 700, -250 - Math.random() * 300, Math.random() - .5)); wake();
   };
   const gather = () => {
     const next = !controls.current.gathered; controls.current.gathered = next; setGathered(next); drag.current = null;
@@ -93,7 +93,7 @@ export function LetterPlayground() {
           onKeyDown={e => {
             const b = bodies.current[i], el = arena.current; if (!b || !el || still || gathered) return;
             if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].includes(e.key)) return; e.preventDefault();
-            if (e.key === 'Enter' || e.key === ' ') throwLetter(b, (i % 2 ? -1 : 1) * 400, -700, .5);
+            if (e.key === 'Enter' || e.key === ' ') throwLetter(b, (i % 2 ? -1 : 1) * 300, -450, .5);
             else { const x = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0, y = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
               b.x += x * 24; b.y += y * 24; b.vx += x * 180; b.vy = y * 240; }
             containLetter(b, { width: el.clientWidth, height: el.clientHeight }); paint(); wake();
