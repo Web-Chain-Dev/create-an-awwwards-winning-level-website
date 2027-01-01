@@ -59,7 +59,7 @@ export function LetterPlayground() {
     const d = drag.current; if (!d || d.pointer !== e.pointerId) return;
     const b = bodies.current[d.index];
     if (b) { const stale = e.timeStamp - d.time > 100; throwLetter(b, cancelled || stale ? 0 : d.vx, cancelled || stale ? 0 : d.vy, d.offsetX / Math.max(b.radius, 1)); }
-    drag.current = null;
+    drag.current = null; e.currentTarget.style.zIndex = '';
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); wake();
   };
   const scatter = () => {
@@ -79,7 +79,7 @@ export function LetterPlayground() {
           onPointerDown={e => {
             if (still || gathered || drag.current || (e.pointerType === 'mouse' && e.button !== 0)) return;
             const b = bodies.current[i], box = arena.current?.getBoundingClientRect(); if (!b || !box) return;
-            e.preventDefault(); e.currentTarget.focus({ preventScroll: true }); e.currentTarget.setPointerCapture(e.pointerId);
+            e.preventDefault(); e.currentTarget.style.zIndex = '3'; e.currentTarget.focus({ preventScroll: true }); e.currentTarget.setPointerCapture(e.pointerId);
             const x = e.clientX - box.left, y = e.clientY - box.top;
             drag.current = { index: i, pointer: e.pointerId, offsetX: x - b.x, offsetY: y - b.y, x, y, time: e.timeStamp, vx: 0, vy: 0 }; b.vx = 0; b.vy = 0; b.spin = 0;
           }} onPointerMove={e => {
